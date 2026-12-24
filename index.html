@@ -6,7 +6,7 @@
     <meta name="description" content="IDSheet 证件照排版：把证件照排满一整张相纸，在浏览器本地生成可打印的照片，照片不离开你的设备。">
     <meta name="theme-color" content="#eef4fb">
     <title>IDSheet · 证件照排版</title>
-    <link rel="stylesheet" href="styles.css?v=20251225-9">
+    <link rel="stylesheet" href="styles.css?v=20251225-10">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%232563eb'/%3E%3Crect x='8' y='8' width='7' height='9' rx='1.5' fill='white'/%3E%3Crect x='17' y='8' width='7' height='9' rx='1.5' fill='white' opacity='.75'/%3E%3Crect x='8' y='19' width='7' height='5' rx='1.5' fill='white' opacity='.75'/%3E%3Crect x='17' y='19' width='7' height='5' rx='1.5' fill='white'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -53,27 +53,32 @@
 
         <footer class="app-footer">
             <p id="footerText">纯浏览器本地实现 · 上传的照片不会发送到任何服务器</p>
+            <nav class="footer-links">
+                <a href="https://github.com/KoBariDev/IDSheet" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span id="repoLinkText">GitHub 仓库</span></a>
+                <span class="footer-dot" aria-hidden="true">·</span>
+                <a href="https://blog.131714.xyz" target="_blank" rel="noopener" id="blogLinkText">作者博客</a>
+            </nav>
         </footer>
     </div>
 
-    <script src="phototypes.js?v=20251225-9"></script>
-    <script src="sandphoto.js?v=20251225-9"></script>
-    <script src="ui-generator.js?v=20251225-9"></script>
-    <script src="app.js?v=20251225-9"></script>
+    <script src="phototypes.js?v=20251225-10"></script>
+    <script src="sandphoto.js?v=20251225-10"></script>
+    <script src="ui-generator.js?v=20251225-10"></script>
+    <script src="app.js?v=20251225-10"></script>
     <script>
         // Page chrome (header/footer) translations; form texts come from
         // UIGenerator's language configs.
         const chromeTexts = {
-            zh: { subtitle: '证件照排版 · 一张相纸打满，省下冲印钱', privacy: '本地处理，照片不离开你的设备', footer: '纯浏览器本地实现 · 上传的照片不会发送到任何服务器', skip: '跳到排版工具' },
-            en: { subtitle: 'ID photo layout · Fill one sheet, save on printing', privacy: 'Processed locally, photos never leave your device', footer: 'Pure client-side implementation · Your photos are never sent to any server', skip: 'Skip to the layout tool' },
-            es: { subtitle: 'Fotos de carné · Llena una hoja y ahorra en impresión', privacy: 'Procesado local, tus fotos no salen de tu dispositivo', footer: 'Implementación 100 % en el navegador · Tus fotos nunca se envían a ningún servidor', skip: 'Ir a la herramienta' },
-            fr: { subtitle: "Photos d'identité · Remplissez une feuille, économisez l'impression", privacy: 'Traitement local, vos photos restent sur votre appareil', footer: '100 % côté navigateur · Vos photos ne sont jamais envoyées à un serveur', skip: "Aller à l'outil" },
-            de: { subtitle: 'Passfotos · Ein Blatt füllen, Druckkosten sparen', privacy: 'Lokale Verarbeitung, Fotos verlassen Ihr Gerät nicht', footer: 'Rein clientseitig · Ihre Fotos werden an keinen Server gesendet', skip: 'Zum Werkzeug springen' },
-            ja: { subtitle: '証明写真レイアウト · 1枚に敷き詰めて印刷代を節約', privacy: 'ローカル処理、写真はデバイスから出ません', footer: 'ブラウザ内のみで処理 · 写真がサーバーに送信されることはありません', skip: 'ツールへ移動' },
-            ko: { subtitle: '증명사진 배치 · 한 장에 가득 채워 인쇄비 절약', privacy: '로컬 처리, 사진이 기기를 떠나지 않습니다', footer: '브라우저에서만 처리 · 사진은 어떤 서버로도 전송되지 않습니다', skip: '도구로 이동' },
-            ru: { subtitle: 'Фото на документы · Заполните лист и сэкономьте на печати', privacy: 'Локальная обработка, фото не покидают устройство', footer: 'Полностью в браузере · Фото никогда не отправляются на сервер', skip: 'Перейти к инструменту' },
-            ar: { subtitle: 'صور الهوية · املأ ورقة واحدة ووفّر تكلفة الطباعة', privacy: 'معالجة محلية، الصور لا تغادر جهازك', footer: 'يعمل بالكامل في المتصفح · لا تُرسل صورك إلى أي خادم', skip: 'تخطَّ إلى الأداة' },
-            pt: { subtitle: 'Fotos 3x4 · Preencha uma folha e economize na impressão', privacy: 'Processamento local, suas fotos não saem do dispositivo', footer: '100% no navegador · Suas fotos nunca são enviadas a nenhum servidor', skip: 'Ir para a ferramenta' }
+            zh: { repo: 'GitHub 仓库', blog: '作者博客', subtitle: '证件照排版 · 一张相纸打满，省下冲印钱', privacy: '本地处理，照片不离开你的设备', footer: '纯浏览器本地实现 · 上传的照片不会发送到任何服务器', skip: '跳到排版工具' },
+            en: { repo: 'GitHub repo', blog: "Author's blog", subtitle: 'ID photo layout · Fill one sheet, save on printing', privacy: 'Processed locally, photos never leave your device', footer: 'Pure client-side implementation · Your photos are never sent to any server', skip: 'Skip to the layout tool' },
+            es: { repo: 'Repositorio en GitHub', blog: 'Blog del autor', subtitle: 'Fotos de carné · Llena una hoja y ahorra en impresión', privacy: 'Procesado local, tus fotos no salen de tu dispositivo', footer: 'Implementación 100 % en el navegador · Tus fotos nunca se envían a ningún servidor', skip: 'Ir a la herramienta' },
+            fr: { repo: 'Dépôt GitHub', blog: "Blog de l'auteur", subtitle: "Photos d'identité · Remplissez une feuille, économisez l'impression", privacy: 'Traitement local, vos photos restent sur votre appareil', footer: '100 % côté navigateur · Vos photos ne sont jamais envoyées à un serveur', skip: "Aller à l'outil" },
+            de: { repo: 'GitHub-Repo', blog: 'Blog des Autors', subtitle: 'Passfotos · Ein Blatt füllen, Druckkosten sparen', privacy: 'Lokale Verarbeitung, Fotos verlassen Ihr Gerät nicht', footer: 'Rein clientseitig · Ihre Fotos werden an keinen Server gesendet', skip: 'Zum Werkzeug springen' },
+            ja: { repo: 'GitHub リポジトリ', blog: '作者ブログ', subtitle: '証明写真レイアウト · 1枚に敷き詰めて印刷代を節約', privacy: 'ローカル処理、写真はデバイスから出ません', footer: 'ブラウザ内のみで処理 · 写真がサーバーに送信されることはありません', skip: 'ツールへ移動' },
+            ko: { repo: 'GitHub 저장소', blog: '작성자 블로그', subtitle: '증명사진 배치 · 한 장에 가득 채워 인쇄비 절약', privacy: '로컬 처리, 사진이 기기를 떠나지 않습니다', footer: '브라우저에서만 처리 · 사진은 어떤 서버로도 전송되지 않습니다', skip: '도구로 이동' },
+            ru: { repo: 'Репозиторий GitHub', blog: 'Блог автора', subtitle: 'Фото на документы · Заполните лист и сэкономьте на печати', privacy: 'Локальная обработка, фото не покидают устройство', footer: 'Полностью в браузере · Фото никогда не отправляются на сервер', skip: 'Перейти к инструменту' },
+            ar: { repo: 'مستودع GitHub', blog: 'مدونة المؤلف', subtitle: 'صور الهوية · املأ ورقة واحدة ووفّر تكلفة الطباعة', privacy: 'معالجة محلية، الصور لا تغادر جهازك', footer: 'يعمل بالكامل في المتصفح · لا تُرسل صورك إلى أي خادم', skip: 'تخطَّ إلى الأداة' },
+            pt: { repo: 'Repositório no GitHub', blog: 'Blog do autor', subtitle: 'Fotos 3x4 · Preencha uma folha e economize na impressão', privacy: 'Processamento local, suas fotos não saem do dispositivo', footer: '100% no navegador · Suas fotos nunca são enviadas a nenhum servidor', skip: 'Ir para a ferramenta' }
         };
 
         function renderApp(language) {
@@ -118,6 +123,8 @@
             document.getElementById('brandSubtitle').textContent = chrome.subtitle;
             document.getElementById('privacyText').textContent = chrome.privacy;
             document.getElementById('footerText').textContent = chrome.footer;
+            document.getElementById('repoLinkText').textContent = chrome.repo;
+            document.getElementById('blogLinkText').textContent = chrome.blog;
             document.querySelector('.skip-link').textContent = chrome.skip;
             document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
             document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
