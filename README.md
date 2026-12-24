@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.svg" width="76" alt="IDSheet logo"></p>
+
 # IDSheet · 证件照排版
 
 把证件照排满一整张相纸，在浏览器本地生成可直接打印的照片，省下冲印钱。
@@ -45,17 +47,11 @@ python3 -m http.server 8000
 
 ```
 IDSheet/
-├── index.html        # 主页面（语言切换、页面框架）
-├── styles.css        # 样式（白蓝紧凑大圆角、折叠步骤、响应式）
-├── ui-generator.js   # 界面生成与多语言文案、折叠步骤逻辑
-├── app.js            # 应用逻辑（上传、预览、下载、多照片管理）
-├── sandphoto.js      # 排版核心（尺寸计算、拼版、导出）
-├── phototypes.js     # 照片/纸张规格定义
-├── debug.html        # 调试页面
-├── tests.html        # 测试页面
-├── test-runner.html  # 测试运行器
-├── test-suite.js     # 测试用例
-├── LICENSE           # GPL-3.0
+├── index.html    # 主页面（语言切换、页面框架）
+├── styles.css    # 样式（白蓝紧凑大圆角、折叠步骤、响应式）
+├── idsheet.js    # 全部脚本：规格定义 / 排版核心 / 界面生成与多语言 / 应用逻辑
+├── logo.svg      # Logo（页头与 favicon 共用）
+├── LICENSE       # GPL-3.0
 └── README.md
 ```
 
