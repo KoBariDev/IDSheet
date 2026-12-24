@@ -1,0 +1,1161 @@
+/* SandPhoto — ID photo print-sheet tool
+   Direction: the print sheet itself is the motif. Ice-blue cutting-mat
+   background, white paper panels, one blue accent, crop-mark corners
+   around the preview sheet. Compact, heavily rounded, white-blue. */
+
+:root {
+    color-scheme: light;
+    --bg: #eef4fb;
+    --surface: #ffffff;
+    --surface-soft: #f4f9ff;
+    --ink: #16324f;
+    --ink-soft: #4a6582;
+    --muted: #6b84a0;
+    --accent: #2563eb;
+    --accent-dark: #1d4fd0;
+    --accent-tint: #e3edfd;
+    --border: #d7e5f4;
+    --border-strong: #b9d2ee;
+    --danger: #d64545;
+    --danger-tint: #fdecec;
+    --radius: 20px;
+    --radius-sm: 12px;
+    --shadow: 0 4px 16px rgba(37, 99, 235, 0.07);
+    --focus-ring: 0 0 0 3px rgba(37, 99, 235, 0.28);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
+    background-color: var(--bg);
+    min-height: 100vh;
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+button,
+select,
+input,
+label,
+.upload-area {
+    touch-action: manipulation;
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+.skip-link {
+    position: absolute;
+    left: 16px;
+    top: -48px;
+    z-index: 10;
+    background: var(--accent);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    transition: top 0.15s ease;
+}
+
+.skip-link:focus-visible {
+    top: 12px;
+}
+
+.container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 26px 20px 34px;
+}
+
+/* ---------- Header ---------- */
+
+.app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    min-width: 0;
+}
+
+.brand-mark {
+    flex: none;
+    width: 46px;
+    height: 46px;
+    color: var(--accent);
+}
+
+.brand-mark svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.brand-text h1 {
+    font-size: 26px;
+    font-weight: 750;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.brand-text p {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.privacy-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 999px;
+    box-shadow: var(--shadow);
+}
+
+.privacy-badge svg {
+    width: 15px;
+    height: 15px;
+    color: var(--accent);
+    flex: none;
+}
+
+/* ---------- Layout ---------- */
+
+.sandphoto-form {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "photo"
+        "paper"
+        "color"
+        "gap"
+        "count"
+        "upload"
+        "preview"
+        "download";
+}
+
+.step-photo-size { grid-area: photo; }
+.step-paper-size { grid-area: paper; }
+.step-color { grid-area: color; }
+.step-gap { grid-area: gap; }
+.step-photo-count { grid-area: count; }
+.step-upload { grid-area: upload; }
+.preview-step { grid-area: preview; }
+.download-step { grid-area: download; }
+
+/* Steps 1-6 in two balanced columns on top (1-3 left, 4-6 right,
+   so the tall color and upload steps sit opposite each other),
+   preview full width below, download under it. */
+@media (min-width: 720px) {
+    .sandphoto-form {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-areas:
+            "photo gap"
+            "paper count"
+            "color upload"
+            "preview preview"
+            "download download";
+        align-items: start;
+    }
+
+    .preview-sheet {
+        max-width: 620px;
+        margin: 0 auto;
+    }
+
+    .download-step {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 18px;
+    }
+
+    .download-step .step-title {
+        margin-bottom: 0;
+        flex: none;
+    }
+
+    .download-step .download-btn {
+        width: min(460px, 100%);
+    }
+}
+
+/* ---------- Step panels ---------- */
+
+.form-step,
+.preview-step {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 18px 20px 20px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+}
+
+.step-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 13px;
+    min-width: 0;
+}
+
+.step-badge {
+    flex: none;
+    background: var(--accent-tint);
+    color: var(--accent-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+
+.step-desc {
+    overflow-wrap: anywhere;
+}
+
+.field-hint {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.sub-field {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px dashed var(--border);
+}
+
+.sub-label {
+    font-weight: 650;
+    font-size: 14px;
+}
+
+.sub-field .field-hint {
+    display: inline;
+    margin-bottom: 0;
+}
+
+.sub-field .form-control {
+    margin-top: 9px;
+}
+
+.status-line {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+}
+
+/* ---------- Controls ---------- */
+
+.form-control {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: var(--radius-sm);
+    font-size: 15px;
+    font-family: inherit;
+    color: var(--ink);
+    background-color: #fbfdff;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+select.form-control {
+    appearance: none;
+    -webkit-appearance: none;
+    padding-right: 38px;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+}
+
+.form-control:hover {
+    border-color: var(--accent);
+}
+
+.form-control:focus-visible {
+    border-color: var(--accent);
+    background-color: #fff;
+}
+
+.input-narrow {
+    width: 130px;
+    font-variant-numeric: tabular-nums;
+}
+
+.inline-field {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.inline-field label {
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.custom-size-row {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.custom-size-row .field {
+    flex: 1;
+    min-width: 0;
+}
+
+.custom-size-row label,
+.photo-count-section label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+}
+
+.photo-count-section {
+    margin-top: 12px;
+}
+
+.custom-size-section.show,
+.photo-count-section.show {
+    animation: rise 0.2s ease;
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Upload ---------- */
+
+.mode-toggle {
+    display: flex;
+    gap: 4px;
+    background: var(--accent-tint);
+    border-radius: 999px;
+    padding: 4px;
+    margin-bottom: 14px;
+}
+
+.mode-option {
+    flex: 1;
+    position: relative;
+    text-align: center;
+    padding: 8px 10px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    overflow-wrap: anywhere;
+}
+
+.mode-option input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+    cursor: pointer;
+}
+
+.mode-option:has(input:checked) {
+    background: var(--surface);
+    color: var(--accent-dark);
+    box-shadow: 0 2px 8px rgba(37, 99, 235, 0.16);
+}
+
+.mode-option:has(input:focus-visible) {
+    box-shadow: var(--focus-ring);
+}
+
+.upload-area {
+    border: 2px dashed var(--border-strong);
+    border-radius: 18px;
+    padding: 30px 20px;
+    text-align: center;
+    background: var(--surface-soft);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.upload-area:hover,
+.upload-area.dragover {
+    border-color: var(--accent);
+    background: var(--accent-tint);
+}
+
+.upload-icon {
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.upload-icon svg {
+    width: 24px;
+    height: 24px;
+}
+
+.upload-area p {
+    color: var(--ink-soft);
+    font-weight: 600;
+    font-size: 14.5px;
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Photo list (multi mode) ---------- */
+
+.photo-list-container {
+    margin-top: 16px;
+}
+
+.photo-list-title {
+    font-size: 14px;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+.photo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 340px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.photo-item {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: #fbfdff;
+}
+
+.photo-thumb {
+    flex: none;
+    width: 48px;
+    height: 48px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-soft);
+}
+
+.photo-name {
+    flex: 1 1 110px;
+    min-width: 0;
+    font-size: 13.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.photo-field-label {
+    font-size: 13px;
+    color: var(--ink-soft);
+    font-weight: 600;
+}
+
+.photo-select {
+    height: 36px;
+    max-width: 168px;
+    padding: 4px 30px 4px 10px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 13px;
+    font-family: inherit;
+    color: var(--ink);
+    background-color: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%232563eb' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+}
+
+.bg-status {
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.copies-input {
+    width: 64px;
+    height: 36px;
+    padding: 4px 8px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-family: inherit;
+    color: var(--ink);
+    background: #fff;
+    font-variant-numeric: tabular-nums;
+}
+
+.remove-btn {
+    border: none;
+    background: var(--danger-tint);
+    color: var(--danger);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    padding: 8px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.remove-btn:hover {
+    background: var(--danger);
+    color: #fff;
+}
+
+/* ---------- Preview ---------- */
+
+.preview-title {
+    font-size: 15px;
+    font-weight: 650;
+    margin-bottom: 13px;
+}
+
+.preview-sheet {
+    position: relative;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+}
+
+/* Crop marks at the sheet corners */
+.preview-sheet::before,
+.preview-sheet::after {
+    content: "";
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    border-color: var(--accent);
+    border-style: solid;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.preview-sheet::before {
+    top: 8px;
+    left: 8px;
+    border-width: 2px 0 0 2px;
+    border-top-left-radius: 4px;
+}
+
+.preview-sheet::after {
+    bottom: 8px;
+    right: 8px;
+    border-width: 0 2px 2px 0;
+    border-bottom-right-radius: 4px;
+}
+
+.preview-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 6px 8px;
+    text-align: center;
+}
+
+.preview-slots {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 9px;
+    width: min(380px, 100%);
+}
+
+.preview-slots span {
+    aspect-ratio: 5 / 7;
+    border: 1.5px dashed var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+}
+
+.preview-empty p {
+    color: var(--muted);
+    font-size: 13.5px;
+    max-width: 26ch;
+}
+
+#previewCanvas,
+#previewImg {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 4px;
+    box-shadow: 0 6px 22px rgba(22, 50, 79, 0.18);
+    background: #fff;
+}
+
+.photo-count-info {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 14px;
+    margin-top: 14px;
+    font-variant-numeric: tabular-nums;
+}
+
+.photo-count-info span {
+    font-weight: 750;
+    color: var(--accent-dark);
+    font-size: 16px;
+}
+
+.dpi-notice {
+    font-size: 13px;
+    color: #9a6206;
+    background: #fdf3e0;
+    border-radius: 10px;
+    padding: 8px 12px;
+    margin-top: 12px;
+}
+
+/* ---------- Download ---------- */
+
+.download-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 16px;
+    background: var(--accent);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+    transition: background-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.download-btn:hover:not(:disabled) {
+    background: var(--accent-dark);
+    transform: translateY(-1px);
+}
+
+.download-btn:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.download-btn:disabled {
+    background: #c3d4ea;
+    color: #f2f7fd;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+/* ---------- Footer ---------- */
+
+.app-footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 22px;
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 719px) {
+    .download-step {
+        position: sticky;
+        bottom: 12px;
+        z-index: 5;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 14px 16px;
+        box-shadow: 0 14px 34px rgba(22, 50, 79, 0.18);
+    }
+
+    .download-step .step-title {
+        margin-bottom: 0;
+        flex: none;
+    }
+
+    .download-step .step-desc {
+        display: none;
+    }
+
+    .download-btn {
+        flex: 1;
+    }
+}
+
+@media (max-width: 560px) {
+    .container {
+        padding: 18px 12px 26px;
+    }
+
+    .brand-text h1 {
+        font-size: 22px;
+    }
+
+    .brand-mark {
+        width: 40px;
+        height: 40px;
+    }
+
+    .privacy-badge {
+        font-size: 12.5px;
+        padding: 7px 12px;
+    }
+
+    .form-step,
+    .preview-step {
+        padding: 16px 16px 18px;
+        border-radius: 18px;
+    }
+
+    .upload-area {
+        padding: 24px 14px;
+    }
+
+    .preview-sheet {
+        padding: 16px;
+    }
+}
+
+/* Reduced motion: gentler, not zero — keep opacity/color, drop movement */
+@media (prefers-reduced-motion: reduce) {
+    .sandphoto-form > *,
+    #previewCanvas,
+    #previewImg {
+        animation: fade-only 0.2s ease both;
+    }
+
+    .step-chevron {
+        transition: none;
+    }
+
+    .step-body-inner {
+        transform: none;
+        transition: opacity 0.15s ease;
+    }
+}
+
+@keyframes fade-only {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ---------- Accordion steps (one-screen layout) ---------- */
+/* Pattern follows Radix/shadcn Accordion: header button with
+   aria-expanded, height animated via grid-template-rows, chevron
+   rotates. Easing is a strong ease-out so it feels responsive. */
+
+:root {
+    --ease-out-strong: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+.container {
+    padding-top: 18px;
+}
+
+.app-header {
+    margin-bottom: 14px;
+}
+
+.brand-mark {
+    width: 40px;
+    height: 40px;
+}
+
+.brand-text h1 {
+    font-size: 22px;
+}
+
+.sandphoto-form {
+    gap: 10px;
+}
+
+.form-step {
+    padding: 0;
+    overflow: hidden;
+}
+
+.download-step {
+    padding: 14px 18px;
+}
+
+.step-title {
+    margin-bottom: 0;
+}
+
+.step-toggle {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px 18px;
+    background: none;
+    border: none;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 650;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+    border-radius: var(--radius);
+    transition: background-color 0.15s ease;
+}
+
+.step-toggle:hover {
+    background: var(--surface-soft);
+}
+
+.step-summary {
+    margin-left: auto;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 46%;
+    min-width: 0;
+}
+
+.step-chevron {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    color: var(--accent);
+    transition: transform 0.28s var(--ease-out-strong);
+}
+
+.step-chevron svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+.form-step.open .step-chevron {
+    transform: rotate(180deg);
+}
+
+.step-body {
+    height: 0;
+    overflow: hidden;
+}
+
+.form-step.open .step-body {
+    height: auto;
+}
+
+.step-body-inner {
+    overflow: hidden;
+    min-height: 0;
+    padding: 2px 18px 18px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.form-step.open .step-body-inner {
+    opacity: 1;
+}
+
+/* Compact preview so it shares the first screen */
+.preview-step {
+    padding: 16px 20px 18px;
+}
+
+.preview-title {
+    margin-bottom: 10px;
+}
+
+.preview-sheet {
+    padding: 16px;
+}
+
+.preview-empty {
+    gap: 12px;
+    padding: 6px 6px 2px;
+}
+
+.preview-slots {
+    width: min(340px, 100%);
+}
+
+.download-btn {
+    min-height: 48px;
+}
+
+/* Entrance: panels rise in with a short stagger */
+@keyframes panel-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.sandphoto-form > * {
+    animation: panel-in 0.3s var(--ease-out-strong) backwards;
+}
+
+.sandphoto-form > *:nth-child(2) { animation-delay: 0.04s; }
+.sandphoto-form > *:nth-child(3) { animation-delay: 0.08s; }
+.sandphoto-form > *:nth-child(4) { animation-delay: 0.12s; }
+.sandphoto-form > *:nth-child(5) { animation-delay: 0.16s; }
+.sandphoto-form > *:nth-child(6) { animation-delay: 0.2s; }
+.sandphoto-form > *:nth-child(7) { animation-delay: 0.24s; }
+.sandphoto-form > *:nth-child(8) { animation-delay: 0.28s; }
+
+@keyframes sheet-in {
+    from { opacity: 0; transform: scale(0.985); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#previewCanvas,
+#previewImg {
+    animation: sheet-in 0.28s var(--ease-out-strong);
+}
+
+@media (max-width: 560px) {
+    .form-step:not(.download-step) {
+        padding: 0;
+    }
+
+    .step-toggle {
+        padding: 12px 14px;
+    }
+
+    .step-body-inner {
+        padding-left: 14px;
+        padding-right: 14px;
+    }
+
+    .form-step.open .step-body-inner {
+        padding-bottom: 16px;
+    }
+
+    .step-summary {
+        max-width: 38%;
+    }
+}
+
+/* One-screen tightening */
+.step-toggle { padding-top: 15px; padding-bottom: 15px; }
+.step-desc {
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.upload-area { padding: 18px 20px; }
+.upload-icon { width: 44px; height: 44px; margin-bottom: 8px; }
+.mode-toggle { margin-bottom: 10px; }
+.preview-slots { width: min(292px, 100%); }
+.preview-sheet { padding: 13px; }
+
+/* Short viewports (iPad landscape with browser chrome): tighten so the
+   preview and download share the first screen */
+@media (min-width: 720px) and (max-height: 880px) {
+    .container { padding-top: 12px; }
+    .app-header { margin-bottom: 10px; }
+    .brand-mark { width: 34px; height: 34px; }
+    .brand-text h1 { font-size: 19px; }
+    .brand-text p { font-size: 12.5px; }
+    .step-toggle { padding-top: 13px; padding-bottom: 13px; }
+    .upload-area { padding: 12px 16px; }
+    .upload-icon { width: 36px; height: 36px; margin-bottom: 6px; }
+    .preview-slots { width: min(238px, 100%); }
+    .preview-step { padding-top: 12px; padding-bottom: 14px; }
+    .download-step { padding-top: 10px; padding-bottom: 10px; }
+    .app-footer { margin-top: 14px; }
+}
+
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background-image: radial-gradient(circle, rgba(37, 99, 235, 0.13) 1px, transparent 1px);
+    background-size: 22px 22px;
+    pointer-events: none;
+}
+
+
+/* Mobile download bar: same side inset as the step bars above it */
+@media (max-width: 719px) {
+    .sandphoto-form .download-step {
+        padding: 12px 14px;
+    }
+}
+
+/* Header actions: language picker top-right, privacy badge under it */
+.header-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.language-picker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 8px 5px 12px;
+    box-shadow: var(--shadow);
+    color: var(--accent);
+    cursor: pointer;
+}
+
+.language-picker svg {
+    width: 16px;
+    height: 16px;
+    flex: none;
+}
+
+.language-picker select {
+    border: none;
+    background: transparent;
+    font: inherit;
+    font-size: 13.5px;
+    font-weight: 650;
+    color: var(--ink);
+    cursor: pointer;
+    padding: 2px 2px;
+}
+
+.language-picker:focus-within {
+    box-shadow: var(--focus-ring);
+}
+
+.language-picker select:focus-visible {
+    box-shadow: none;
+}
+
+/* Download: the button alone, full width of its panel */
+.download-step .download-btn {
+    width: 100%;
+    flex: 1;
+}
+
+@media (max-width: 719px) {
+    .header-actions {
+        width: 100%;
+        align-items: flex-end;
+    }
+}
+
+
+/* idify wordmark: lowercase, tight tracking, id in ink + ify in accent */
+.brand-name {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    line-height: 1.1;
+}
+
+.brand-id { color: var(--ink); }
+
+.brand-ify {
+    background: linear-gradient(120deg, var(--accent), #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+
+/* Header actions in one row: language picker + privacy badge */
+.header-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+/* Download: bare button, no panel wrapper around it */
+.sandphoto-form .download-step {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.download-step .download-btn {
+    min-height: 54px;
+    border-radius: 16px;
+    box-shadow: 0 8px 22px rgba(37, 99, 235, 0.28);
+}
+
+.download-step .download-btn:disabled {
+    box-shadow: none;
+}
+
+@media (max-width: 719px) {
+    .header-actions {
+        flex-wrap: nowrap;
+        width: 100%;
+    }
+
+    .language-picker {
+        padding: 4px 4px 4px 9px;
+        flex: none;
+    }
+
+    .language-picker select {
+        font-size: 12.5px;
+        max-width: 76px;
+    }
+
+    .privacy-badge {
+        font-size: 11.5px;
+        padding: 7px 10px;
+        white-space: nowrap;
+    }
+}

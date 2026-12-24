@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="IDSheet 证件照排版：把证件照排满一整张相纸，在浏览器本地生成可打印的照片，照片不离开你的设备。">
+    <meta name="theme-color" content="#eef4fb">
+    <title>IDSheet · 证件照排版</title>
+    <link rel="stylesheet" href="styles.css?v=20251225-9">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='6' fill='%232563eb'/%3E%3Crect x='8' y='8' width='7' height='9' rx='1.5' fill='white'/%3E%3Crect x='17' y='8' width='7' height='9' rx='1.5' fill='white' opacity='.75'/%3E%3Crect x='8' y='19' width='7' height='5' rx='1.5' fill='white' opacity='.75'/%3E%3Crect x='17' y='19' width='7' height='5' rx='1.5' fill='white'/%3E%3C/svg%3E">
+</head>
+<body>
+    <a class="skip-link" href="#main">跳到排版工具</a>
+    <div class="container">
+        <header class="app-header">
+            <div class="brand">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="7" fill="currentColor"/><rect x="8" y="8" width="7" height="9" rx="1.5" fill="#fff"/><rect x="17" y="8" width="7" height="9" rx="1.5" fill="#fff" opacity=".7"/><rect x="8" y="19" width="7" height="5" rx="1.5" fill="#fff" opacity=".7"/><rect x="17" y="19" width="7" height="5" rx="1.5" fill="#fff"/></svg>
+                </span>
+                <div class="brand-text">
+                    <h1 class="brand-name"><span class="brand-id">ID</span><span class="brand-ify">Sheet</span></h1>
+                    <p id="brandSubtitle">证件照排版 · 一张相纸打满，省下冲印钱</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <label class="language-picker">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+                    <select id="languageSelect" aria-label="语言 / Language">
+                        <option value="zh" selected>中文</option>
+                        <option value="en">English</option>
+                        <option value="es">Español</option>
+                        <option value="fr">Français</option>
+                        <option value="de">Deutsch</option>
+                        <option value="ja">日本語</option>
+                        <option value="ko">한국어</option>
+                        <option value="ru">Русский</option>
+                        <option value="ar">العربية</option>
+                        <option value="pt">Português</option>
+                    </select>
+                </label>
+                <p class="privacy-badge">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                    <span id="privacyText">本地处理，照片不离开你的设备</span>
+                </p>
+            </div>
+        </header>
+
+        <main id="main">
+            <div id="sandphoto-form-container">
+                <!-- Form will be generated here by JavaScript -->
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p id="footerText">纯浏览器本地实现 · 上传的照片不会发送到任何服务器</p>
+        </footer>
+    </div>
+
+    <script src="phototypes.js?v=20251225-9"></script>
+    <script src="sandphoto.js?v=20251225-9"></script>
+    <script src="ui-generator.js?v=20251225-9"></script>
+    <script src="app.js?v=20251225-9"></script>
+    <script>
+        // Page chrome (header/footer) translations; form texts come from
+        // UIGenerator's language configs.
+        const chromeTexts = {
+            zh: { subtitle: '证件照排版 · 一张相纸打满，省下冲印钱', privacy: '本地处理，照片不离开你的设备', footer: '纯浏览器本地实现 · 上传的照片不会发送到任何服务器', skip: '跳到排版工具' },
+            en: { subtitle: 'ID photo layout · Fill one sheet, save on printing', privacy: 'Processed locally, photos never leave your device', footer: 'Pure client-side implementation · Your photos are never sent to any server', skip: 'Skip to the layout tool' },
+            es: { subtitle: 'Fotos de carné · Llena una hoja y ahorra en impresión', privacy: 'Procesado local, tus fotos no salen de tu dispositivo', footer: 'Implementación 100 % en el navegador · Tus fotos nunca se envían a ningún servidor', skip: 'Ir a la herramienta' },
+            fr: { subtitle: "Photos d'identité · Remplissez une feuille, économisez l'impression", privacy: 'Traitement local, vos photos restent sur votre appareil', footer: '100 % côté navigateur · Vos photos ne sont jamais envoyées à un serveur', skip: "Aller à l'outil" },
+            de: { subtitle: 'Passfotos · Ein Blatt füllen, Druckkosten sparen', privacy: 'Lokale Verarbeitung, Fotos verlassen Ihr Gerät nicht', footer: 'Rein clientseitig · Ihre Fotos werden an keinen Server gesendet', skip: 'Zum Werkzeug springen' },
+            ja: { subtitle: '証明写真レイアウト · 1枚に敷き詰めて印刷代を節約', privacy: 'ローカル処理、写真はデバイスから出ません', footer: 'ブラウザ内のみで処理 · 写真がサーバーに送信されることはありません', skip: 'ツールへ移動' },
+            ko: { subtitle: '증명사진 배치 · 한 장에 가득 채워 인쇄비 절약', privacy: '로컬 처리, 사진이 기기를 떠나지 않습니다', footer: '브라우저에서만 처리 · 사진은 어떤 서버로도 전송되지 않습니다', skip: '도구로 이동' },
+            ru: { subtitle: 'Фото на документы · Заполните лист и сэкономьте на печати', privacy: 'Локальная обработка, фото не покидают устройство', footer: 'Полностью в браузере · Фото никогда не отправляются на сервер', skip: 'Перейти к инструменту' },
+            ar: { subtitle: 'صور الهوية · املأ ورقة واحدة ووفّر تكلفة الطباعة', privacy: 'معالجة محلية، الصور لا تغادر جهازك', footer: 'يعمل بالكامل في المتصفح · لا تُرسل صورك إلى أي خادم', skip: 'تخطَّ إلى الأداة' },
+            pt: { subtitle: 'Fotos 3x4 · Preencha uma folha e economize na impressão', privacy: 'Processamento local, suas fotos não saem do dispositivo', footer: '100% no navegador · Suas fotos nunca são enviadas a nenhum servidor', skip: 'Ir para a ferramenta' }
+        };
+
+        function renderApp(language) {
+            const langConfig = UIGenerator.getLanguageConfig(language);
+            const uiGenerator = new UIGenerator({ ...langConfig, previewType: 'canvas' });
+            const container = document.getElementById('sandphoto-form-container');
+            container.innerHTML = '';
+            container.appendChild(uiGenerator.generateCompleteForm('sandphoto-form'));
+
+            new SandPhotoApp({
+                language: language,
+                elementIds: {
+                    uploadArea: 'uploadArea',
+                    photoInput: 'filename',
+                    targetTypeSelect: 'targetType',
+                    containerTypeSelect: 'containerType',
+                    bgColorSelect: 'bgColor',
+                    bgFillColorSelect: 'bgFillColor',
+                    previewSection: 'previewContainer',
+                    previewCanvas: 'previewCanvas',
+                    photoCount: 'count',
+                    downloadBtn: 'downloadBtn',
+                    customSizeGroup: 'customSizeSection',
+                    customSizeGroup2: null,
+                    customWidthInput: 'customWidth',
+                    customHeightInput: 'customHeight',
+                    photoCountSelect: 'photoCountSelect',
+                    customCountGroup: 'photoCountSection',
+                    customPhotoCountInput: 'customPhotoCount',
+                    gapInputMm: 'gapMm',
+                    singleUploadArea: 'singleUploadArea',
+                    multiUploadArea: 'multiUploadArea',
+                    multiFileInput: 'multiFilename',
+                    photoListContainer: 'photoListContainer',
+                    photoList: 'photoList',
+                    uploadModeRadios: 'uploadMode'
+                },
+                texts: langConfig.texts
+            });
+
+            const chrome = chromeTexts[language] || chromeTexts.zh;
+            document.getElementById('brandSubtitle').textContent = chrome.subtitle;
+            document.getElementById('privacyText').textContent = chrome.privacy;
+            document.getElementById('footerText').textContent = chrome.footer;
+            document.querySelector('.skip-link').textContent = chrome.skip;
+            document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;
+            document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const select = document.getElementById('languageSelect');
+            // Default Chinese; remember an explicit choice for next visit
+            const saved = localStorage.getItem('idify-language') || localStorage.getItem('sandphoto-language');
+            const initial = saved && chromeTexts[saved] ? saved : 'zh';
+            select.value = initial;
+            renderApp(initial);
+            select.addEventListener('change', () => {
+                localStorage.setItem('idify-language', select.value);
+                renderApp(select.value);
+            });
+        });
+    </script>
+</body>
+</html> 
