@@ -7,6 +7,8 @@
 
 **在线使用：https://kobaridev.github.io/IDSheet/**
 
+![IDSheet 界面](screenshot.png)
+
 ## 功能
 
 - **照片尺寸**：1寸、2寸等常用证件照规格，也可自定义宽高
@@ -51,6 +53,7 @@ IDSheet/
 ├── styles.css    # 样式（白蓝紧凑大圆角、折叠步骤、响应式）
 ├── idsheet.js    # 全部脚本：规格定义 / 排版核心 / 界面生成与多语言 / 应用逻辑
 ├── logo.svg      # Logo（页头与 favicon 共用）
+├── screenshot.png # 界面截图
 ├── LICENSE       # GPL-3.0
 └── README.md
 ```
